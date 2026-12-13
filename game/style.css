@@ -1,0 +1,87 @@
+/* LANTERNFALL — midnight stone, brass and lantern-gold. No webfonts, no images:
+   every surface below is gradients and borders, so the game works offline. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(1100px 620px at 50% -8%, #2b3358 0%, transparent 60%),
+    radial-gradient(800px 500px at 85% 110%, #3a2440 0%, transparent 55%),
+    #0b0e1d;
+  color: #e9e2cf;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 14px;
+  user-select: none; -webkit-user-select: none;
+}
+#wrap { width: min(1000px, 100%); }
+#topbar {
+  display: flex; align-items: center; gap: 9px; flex-wrap: nowrap;
+  padding: 9px 14px; margin-bottom: 10px;
+  background: linear-gradient(180deg, #1c2140, #141832);
+  border: 1px solid #4a4f7d; border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,150,.14);
+}
+.brand { font-size: 17px; letter-spacing: 2px; font-weight: bold; color: #ffd98a;
+  text-shadow: 0 0 14px rgba(255,180,60,.55); display: flex; align-items: center; gap: 9px; }
+.flame { width: 13px; height: 19px; display: inline-block;
+  background: radial-gradient(50% 65% at 50% 68%, #fff3c4 0%, #ffc44d 45%, #f07f13 78%, transparent 100%);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  filter: drop-shadow(0 0 7px rgba(255,170,40,.9)); animation: flick 1.6s ease-in-out infinite; }
+@keyframes flick { 0%,100% { transform: scaleY(1) rotate(-2deg);} 50% { transform: scaleY(1.14) rotate(2deg);} }
+.hud { font-family: 'Courier New', monospace; font-size: 13.5px; font-weight: bold;
+  color: #cfd6ff; background: rgba(8,10,26,.55); border: 1px solid #3c4270;
+  padding: 4px 7px; border-radius: 7px; min-width: 62px; text-align: center; }
+#hud-shards { color: #8ef2e2; } #hud-lives { color: #ff8fa3; letter-spacing: 2px; }
+#hud-time.warn { color: #ff6b6b; border-color: #8d3a3a; animation: pulse .5s infinite alternate; }
+@keyframes pulse { from { opacity: .65; } to { opacity: 1; } }
+.topbtns { margin-left: auto; display: flex; gap: 8px; }
+button {
+  font-family: Georgia, serif; cursor: pointer; color: #ffe9b8;
+  background: linear-gradient(180deg, #3a3f6e, #262b52);
+  border: 1px solid #6b71a8; border-radius: 8px; padding: 7px 9px;
+  font-size: 12px; letter-spacing: 1px; transition: all .15s;
+}
+button:hover { background: linear-gradient(180deg, #4a5090, #30366a); color: #fff6dd;
+  box-shadow: 0 0 12px rgba(255,196,77,.35); }
+button:active { transform: translateY(1px); }
+#stage { position: relative; border-radius: 14px; overflow: hidden;
+  border: 1px solid #4a4f7d; box-shadow: 0 18px 50px rgba(0,0,0,.65); background: #10142c; }
+#game-canvas { display: block; width: 100%; height: auto; touch-action: none; }
+#overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  background: radial-gradient(640px 420px at 50% 42%, rgba(20,24,54,.55), rgba(5,6,18,.88));
+  backdrop-filter: blur(2px); padding: 18px; }
+#overlay.show { display: flex; }
+#ov-card { max-width: 620px; text-align: center; padding: 30px 36px;
+  background: linear-gradient(180deg, rgba(28,33,64,.96), rgba(16,19,42,.97));
+  border: 1px solid #8a7a45; border-radius: 16px;
+  box-shadow: 0 0 0 4px rgba(0,0,0,.25), 0 24px 60px rgba(0,0,0,.7), 0 0 44px rgba(255,180,60,.14); }
+#ov-kicker { letter-spacing: 5px; font-size: 12px; color: #9aa3d9; }
+#ov-title { font-size: 52px; letter-spacing: 6px; margin: 6px 0 12px; color: #ffd98a;
+  text-shadow: 0 0 26px rgba(255,170,40,.65), 0 3px 0 #7a5210; }
+#ov-text { font-size: 16px; line-height: 1.55; color: #ddd6c2; }
+#ov-text b { color: #8ef2e2; } #ov-text b:last-of-type { color: #ff8fa3; }
+#ov-stats { font-family: 'Courier New', monospace; font-size: 15px; color: #cfd6ff;
+  margin: 14px 0 2px; line-height: 1.7; white-space: pre-line; }
+.ov-btns { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+#btn-start { font-size: 17px; font-weight: bold; letter-spacing: 2px; padding: 13px 28px;
+  color: #2a1c05; background: linear-gradient(180deg, #ffe29a, #f5b93f);
+  border-color: #ffe9b8; box-shadow: 0 6px 22px rgba(245,185,63,.4); }
+#btn-start:hover { background: linear-gradient(180deg, #ffedb8, #ffc44d); }
+button.ghost { background: transparent; }
+#ov-how { margin-top: 18px; text-align: left; font-size: 14px; line-height: 1.5; color: #c9c2ab; }
+#ov-how table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+#ov-how td { padding: 4px 8px; border-bottom: 1px solid rgba(122,128,180,.25); }
+#ov-how td:first-child { color: #ffd98a; font-family: 'Courier New', monospace; white-space: nowrap; }
+#ov-seed { margin-top: 16px; font-family: 'Courier New', monospace; font-size: 12px; color: #7c84b8; }
+.gone { display: none !important; }
+#toast { position: absolute; left: 50%; top: 26px; transform: translateX(-50%);
+  font-size: 21px; letter-spacing: 3px; font-weight: bold; color: #ffe9b8;
+  background: rgba(10,12,30,.82); border: 1px solid #8a7a45; border-radius: 10px;
+  padding: 9px 22px; text-shadow: 0 0 12px rgba(255,180,60,.8); pointer-events: none;
+  transition: opacity .3s; white-space: nowrap; }
+#dpad { display: none; margin-top: 12px; text-align: center; }
+#dpad button { width: 62px; height: 52px; font-size: 19px; margin: 3px; }
+@media (pointer: coarse) { #dpad { display: block; } #footbar { display: none; } }
+#footbar { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+  margin-top: 10px; font-size: 13px; color: #8b92c4; letter-spacing: .5px; }
+#foot-best { color: #ffd98a; }

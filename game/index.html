@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANTERNFALL — The Shifting Labyrinth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header id="topbar">
+    <div class="brand"><span class="flame"></span>LANTERNFALL</div>
+    <div class="hud" id="hud-level">LEVEL 1</div>
+    <div class="hud" id="hud-shards">◆ 0/3</div>
+    <div class="hud" id="hud-lives">♥♥♥</div>
+    <div class="hud" id="hud-time">01:30</div>
+    <div class="hud" id="hud-score">SCORE 0</div>
+    <div class="topbtns">
+      <button id="btn-hint" type="button" title="Reveal the path briefly (H)">HINT ×3</button>
+      <button id="btn-sound" type="button" title="Sound on/off (M)">SOUND ON</button>
+      <button id="btn-pause" type="button" title="Pause (P)">PAUSE</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game-canvas" width="960" height="640"></canvas>
+
+    <div id="overlay" class="show">
+      <div id="ov-card">
+        <div id="ov-kicker">THE SHIFTING LABYRINTH</div>
+        <h1 id="ov-title">LANTERNFALL</h1>
+        <p id="ov-text">Your lantern is the only light in a maze that rebuilds itself
+          every level. Gather every <b>◆ sun-shard</b> to wake the exit portal,
+          then slip out before the clock dies — and before the <b>sentinels</b>
+          that hunt by lantern-light catch you.</p>
+        <div id="ov-stats"></div>
+        <div class="ov-btns">
+          <button id="btn-start" type="button">ENTER THE MAZE</button>
+          <button id="btn-how" type="button" class="ghost">HOW TO PLAY</button>
+        </div>
+        <div id="ov-how" class="gone">
+          <table>
+            <tr><td>WASD / Arrow keys</td><td>Move (hold to glide around corners)</td></tr>
+            <tr><td>Shift</td><td>Sprint — drains the stamina ring around you</td></tr>
+            <tr><td>H</td><td>Spend a hint: the true path glows for 3 seconds</td></tr>
+            <tr><td>P / M</td><td>Pause / mute</td></tr>
+            <tr><td>R</td><td>Restart this maze (same seed)</td></tr>
+            <tr><td>Touch</td><td>Swipe to steer, or use the on-screen pad</td></tr>
+          </table>
+          <p>Sentinels patrol until your light crosses their sight-line, then they
+             hunt along the corridors. Break line of sight and they lose you.
+             Every level is bigger, darker and hungrier than the last.</p>
+        </div>
+        <div id="ov-seed"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="gone"></div>
+  </div>
+
+  <div id="dpad" aria-hidden="true">
+    <button data-dir="up" type="button">▲</button>
+    <div><button data-dir="left" type="button">◀</button><button data-dir="down" type="button">▼</button><button data-dir="right" type="button">▶</button></div>
+  </div>
+
+  <footer id="footbar">
+    <span>WASD / arrows — move</span><span>Shift — sprint</span>
+    <span>H — hint</span><span>P — pause</span><span>R — restart maze</span>
+    <span id="foot-best"></span>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
